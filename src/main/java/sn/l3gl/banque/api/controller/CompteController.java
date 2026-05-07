@@ -17,6 +17,7 @@ import sn.l3gl.banque.api.dto.CompteResponse;
 import sn.l3gl.banque.api.dto.CreateCompteRequest;
 import sn.l3gl.banque.api.dto.CreateCompteResponse;
 import sn.l3gl.banque.api.dto.TransactionRequest;
+import sn.l3gl.banque.api.dto.TransactionResponse;
 import sn.l3gl.banque.api.helper.CompteHelper;
 import sn.l3gl.banque.api.wrapper.ApiResponse;
 
@@ -57,8 +58,15 @@ public class CompteController {
         return ResponseEntity.ok(ApiResponse.success("Compte recupere avec succes", compteHelper.getCompteById(compteId)));
     }
 
+    @GetMapping("/{compteId}/transactions")
+    @Operation(summary = "Historique des transactions d'un compte")
+    public ResponseEntity<ApiResponse<List<TransactionResponse>>> getTransactions(@PathVariable Long compteId) {
+        return ResponseEntity.ok(ApiResponse.success("Transactions recuperees avec succes",
+                compteHelper.getTransactions(compteId)));
+    }
+
     @PostMapping("/{compteId}/transactions")
-    @Operation(summary = "Effectuer une transaction sur un compte")
+    @Operation(summary = "Effectuer une transaction (DEPOT min 10000 | RETRAIT solde >= -50000)")
     public ResponseEntity<ApiResponse<CompteDetailResponse>> createTransaction(
             @PathVariable Long compteId,
             @Valid @RequestBody TransactionRequest request) {

@@ -7,6 +7,7 @@ import sn.l3gl.banque.api.dto.CompteResponse;
 import sn.l3gl.banque.api.dto.CreateCompteRequest;
 import sn.l3gl.banque.api.dto.CreateCompteResponse;
 import sn.l3gl.banque.api.dto.TransactionRequest;
+import sn.l3gl.banque.api.dto.TransactionResponse;
 import sn.l3gl.banque.api.mapper.ClientMapper;
 import sn.l3gl.banque.api.mapper.CompteMapper;
 import sn.l3gl.banque.api.mapper.TransactionMapper;
@@ -57,6 +58,12 @@ public class CompteHelper {
     public CompteDetailResponse createTransaction(Long compteId, TransactionRequest request) {
         Compte compte = compteService.createTransaction(compteId, request.getMontant(), request.getType());
         return buildCompteDetailResponse(compte);
+    }
+
+    public List<TransactionResponse> getTransactions(Long compteId) {
+        compteService.getCompteById(compteId);
+        return transactionMapper.toTransactionResponseList(
+                compteService.getTransactionsByCompteId(compteId));
     }
 
     private CompteDetailResponse buildCompteDetailResponse(Compte compte) {
